@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DietAI — Scope</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --accent: #4ade80;
+    --accent2: #60a5fa;
+    --accent3: #f472b6;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2d3350;
+    --now: #4ade80;
+    --later: #60a5fa;
+    --cut: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; padding: 2rem 1rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .header { margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+  .badge { display: inline-block; background: var(--surface2); color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; margin-bottom: 1rem; border: 1px solid var(--accent); }
+  h1 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem; }
+  .tagline { color: var(--muted); font-size: 1.05rem; }
+
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  p { color: var(--text); font-size: 0.95rem; }
+
+  /* Pipeline diagram */
+  .pipeline { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem 1.5rem; margin-bottom: 2.5rem; }
+  .pipeline h2 { margin-bottom: 1.5rem; }
+  .pipeline-flow { display: flex; align-items: center; gap: 0; flex-wrap: wrap; justify-content: center; }
+  .pipe-node { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.1rem; text-align: center; min-width: 120px; flex-shrink: 0; }
+  .pipe-node .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .pipe-node .value { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+  .pipe-node.highlight-green { border-color: var(--accent); }
+  .pipe-node.highlight-green .value { color: var(--accent); }
+  .pipe-node.highlight-blue { border-color: var(--accent2); }
+  .pipe-node.highlight-blue .value { color: var(--accent2); }
+  .pipe-node.highlight-pink { border-color: var(--accent3); }
+  .pipe-node.highlight-pink .value { color: var(--accent3); }
+  .pipe-arrow { color: var(--muted); font-size: 1.2rem; padding: 0 0.5rem; flex-shrink: 0; }
+  .pipe-label { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 1.2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .pipe-label span { display: flex; align-items: center; gap: 0.4rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.green { background: var(--accent); }
+  .dot.blue { background: var(--accent2); }
+  .dot.pink { background: var(--accent3); }
+
+  /* Core loop */
+  .loop-steps { display: flex; gap: 0.5rem; align-items: flex-start; flex-wrap: wrap; }
+  .loop-step { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; flex: 1; min-width: 130px; }
+  .step-num { font-size: 0.65rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .step-title { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .step-desc { font-size: 0.78rem; color: var(--muted); }
+  .loop-arrow { color: var(--muted); font-size: 1.2rem; padding-top: 1.4rem; flex-shrink: 0; }
+
+  /* Who it's for card */
+  .persona { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .persona p { font-size: 0.95rem; }
+
+  /* "Working" moment */
+  .moment { background: linear-gradient(135deg, rgba(74,222,128,0.08), rgba(96,165,250,0.08)); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .moment p { font-size: 0.95rem; }
+  .moment strong { color: var(--accent); }
+
+  /* Boundary table */
+  .boundary { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .boundary-col { flex: 1; min-width: 200px; }
+  .boundary-col h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; padding: 0.4rem 0.8rem; border-radius: 6px; }
+  .boundary-col.now h3 { color: var(--now); background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); }
+  .boundary-col.later h3 { color: var(--later); background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.2); }
+  .boundary-col.cut h3 { color: var(--cut); background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.2); }
+  .boundary-col ul { list-style: none; }
+  .boundary-col li { font-size: 0.85rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; align-items: flex-start; }
+  .boundary-col li:last-child { border-bottom: none; }
+  .boundary-col li::before { flex-shrink: 0; margin-top: 0.1rem; }
+  .now li::before { content: "✓"; color: var(--now); font-weight: 700; }
+  .later li::before { content: "→"; color: var(--later); font-weight: 700; }
+  .cut li::before { content: "✕"; color: var(--cut); font-weight: 700; }
+
+  .kernel-box { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem; }
+  .kernel-box p { font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="badge">Scope · Draft</div>
+    <h1>DietAI</h1>
+    <p class="tagline">Personalised Goal-Oriented Diet Planner — Proof of Concept</p>
+  </div>
+
+  <!-- The Kernel -->
+  <section>
+    <h2>The Unique Kernel</h2>
+    <div class="kernel-box">
+      <p>A nutrition formula engine and an AI model work as one pipeline. The formula calculates precise calorie and macro targets from the client's stats. The AI writes a fully personalised, readable meal plan that hits those exact targets. Neither alone is enough — the formula grounds the numbers, the AI makes the plan feel personal and actionable.</p>
+    </div>
+  </section>
+
+  <!-- Pipeline diagram -->
+  <div class="pipeline">
+    <h2>How the Plan is Generated</h2>
+    <div class="pipeline-flow">
+      <div class="pipe-node highlight-green">
+        <div class="label">Input</div>
+        <div class="value">Your Stats &amp; Goal</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node highlight-green">
+        <div class="label">Formula Engine</div>
+        <div class="value">TDEE · Macros · Targets</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node highlight-blue">
+        <div class="label">AI Model</div>
+        <div class="value">Claude / LLM</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-node highlight-pink">
+        <div class="label">Output</div>
+        <div class="value">Personalised Diet Plan</div>
+      </div>
+    </div>
+    <div class="pipe-label">
+      <span><span class="dot green"></span> Science-grounded numbers</span>
+      <span><span class="dot blue"></span> AI personalisation layer</span>
+      <span><span class="dot pink"></span> Readable, goal-oriented plan</span>
+    </div>
+  </div>
+
+  <!-- Who it's for -->
+  <section>
+    <h2>Who It's For</h2>
+    <div class="persona">
+      <p>A gym-goer or fitness client who knows they need to fix their diet but doesn't know where to start. They may be working with a trainer who provides a training programme but no specific diet guidance. They want something specific to their body, their goal, and what they actually eat — not a template.</p>
+    </div>
+  </section>
+
+  <!-- Core loop -->
+  <section>
+    <h2>The Core Loop</h2>
+    <div class="loop-steps">
+      <div class="loop-step">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Register</div>
+        <div class="step-desc">Email + password, once</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Enter Stats</div>
+        <div class="step-desc">Weight, height, age, activity, goal, timeframe, food pref</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Generate Plan</div>
+        <div class="step-desc">Formula + AI produces personalised diet</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Save &amp; Track</div>
+        <div class="step-desc">Save to profile, log weight weekly, watch progress chart</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Working moment -->
+  <section>
+    <h2>What "Working" Looks Like</h2>
+    <div class="moment">
+      <p>A client registers, fills in their stats and goal, hits Generate, and receives a detailed day-by-day diet plan — meals named, portions specified, macros shown — that feels <strong>written for them</strong>, not copied from a template. They save it to their profile. They log their weight the following week and see a progress chart update. That's the proof-of-concept moment.</p>
+    </div>
+  </section>
+
+  <!-- Boundary -->
+  <section>
+    <h2>The PoC Boundary</h2>
+    <div class="boundary">
+      <div class="boundary-col now">
+        <h3>Now</h3>
+        <ul>
+          <li>Client registration &amp; login</li>
+          <li>Body stats form (weight, height, age, activity, food pref, goal, timeframe)</li>
+          <li>Formula engine: TDEE, calorie target, macro split</li>
+          <li>AI plan generation (formula → AI → structured plan)</li>
+          <li>Save plans to profile</li>
+          <li>Progress tracking: weight log + line chart</li>
+          <li>Shareable progress card: export chart + stats as image (Web Share API / download)</li>
+        </ul>
+      </div>
+      <div class="boundary-col later">
+        <h3>Later</h3>
+        <ul>
+          <li>Trainer accounts &amp; client dashboard</li>
+          <li>Meal-level adherence logging</li>
+          <li>Push notifications &amp; reminders</li>
+          <li>Mobile app</li>
+        </ul>
+      </div>
+      <div class="boundary-col cut">
+        <h3>Cut</h3>
+        <ul>
+          <li>Trainer dashboard (PoC scope)</li>
+          <li>In-app social features (leaderboards, community)</li>
+          <li>Custom food DB / barcode scan</li>
+          <li>Payment &amp; subscription</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
